@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#5c56c9">
+  <meta name="description" content="Crie, edite e baixe seu currículo em PDF. Escolha entre modelos profissionais e salve seus currículos neste dispositivo.">
+  <title>Meu Currículo — Crie e baixe seu currículo</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Meu Currículo, início">
+      <span class="brand-mark" aria-hidden="true">M</span>
+      <span>meu<span class="brand-light">currículo</span></span>
+    </a>
+    <div class="topbar-actions">
+      <button class="library-open-button" id="open-resume-library" type="button">Meus currículos <span id="resume-count">0</span></button>
+      <span class="saved-status" role="status" aria-live="polite"><span id="saved-status-message"></span></span>
+      <button class="button button-primary" id="download-button" type="button">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5v9m0 0 3.5-3.5M10 11.5 6.5 8M3.5 13v3.5h13V13"/></svg>
+        Baixar em PDF
+      </button>
+    </div>
+  </header>
+
+  <main class="builder">
+    <div class="builder-editor">
+      <nav class="step-navigation" aria-label="Etapas do currículo">
+        <button class="step-link active" type="button" data-goto-step="0"><span>1</span> Informações pessoais</button>
+        <button class="step-link" type="button" data-goto-step="1"><span>2</span> Experiência</button>
+        <button class="step-link" type="button" data-goto-step="2"><span>3</span> Educação</button>
+        <button class="step-link" type="button" data-goto-step="3"><span>4</span> Habilidades</button>
+        <button class="step-link" type="button" data-goto-step="4"><span>5</span> Resumo profissional</button>
+      </nav>
+
+      <form id="resume-form" class="wizard-card">
+      <section class="wizard-step active" data-step="0">
+        <div class="step-heading">
+          <div><h1>Informações Pessoais</h1><p>Adicione suas informações básicas e detalhes de contato.</p></div>
+        </div>
+        <div class="photo-upload">
+          <label class="photo-control" for="photo-input">
+            <img id="photo-preview" alt="" hidden>
+            <span class="upload-symbol" aria-hidden="true">↑</span>
+          </label>
+          <span class="photo-caption">Imagem de Perfil <small>(opcional)</small></span>
+          <button class="remove-photo-button" id="remove-photo" type="button" aria-label="Remover foto de perfil" hidden>Remover foto</button>
+          <input id="photo-input" type="file" accept="image/*" hidden>
+        </div>
+
+        <div class="callout callout-purple">
+          <span class="badge">IA</span>
+          <strong>Preenchimento automático</strong>
+          <p>Cole todas as suas informações de uma vez e o app preenche os campos para você.</p>
+          <button type="button" class="gradient-button" id="ai-fill-button">✦ Preencher com IA</button>
+        </div>
+
+        <div class="callout callout-yellow">
+          <strong>Qual vaga você procura?</strong>
+          <p>Serve para sugerirmos frases prontas nos próximos passos. Só entra no currículo se você usar no seu objetivo.</p>
+          <label class="sr-only" for="target-role">Cargo desejado</label>
+          <input id="target-role" name="title" placeholder="Ex.: Atendente, Auxiliar de Produção, Vendedor">
+        </div>
+
+        <div class="personal-grid">
+          <label class="field">Nome Completo *<input name="name" autocomplete="name" placeholder="Seu nome completo" required></label>
+          <label class="field">E-mail *<input name="email" type="email" autocomplete="email" placeholder="voce@email.com" required></label>
+          <label class="field">Celular<input name="phone" type="tel" autocomplete="tel" placeholder="(00) 00000-0000"></label>
+          <label class="field">Data de Nascimento<input name="birthDate" type="date"></label>
+        </div>
+        <label class="check-line"><input name="showBirthDate" type="checkbox"> Mostrar data de nascimento no currículo</label>
+
+        <div class="additional-info">
+          <h2>Informações Adicionais</h2>
+          <div class="chip-row">
+            <button type="button" class="outline-chip" data-show-field="social">＋ Redes Sociais</button>
+            <button type="button" class="outline-chip" data-show-field="nationality">＋ Nacionalidade</button>
+            <button type="button" class="outline-chip" data-show-field="gender">＋ Gênero</button>
+            <button type="button" class="outline-chip" data-show-field="landline">＋ Telefone residencial</button>
+            <button type="button" class="outline-chip" data-show-field="civilStatus">＋ Estado civil</button>
+          </div>
+          <div class="additional-grid">
+            <div class="extra-card" data-extra-field="civilStatus">
+              <button class="extra-remove" type="button" data-hide-field="civilStatus" aria-label="Remover estado civil">×</button>
+              <label class="field">♡ Estado Civil<select name="civilStatus"><option value="">Selecione</option><option>Solteiro(a)</option><option>Casado(a)</option><option>Divorciado(a)</option><option>Viúvo(a)</option></select></label>
+            </div>
+            <div class="extra-card extra-wide" data-extra-field="address">
+              <span class="extra-title">⌖ Endereço</span>
+              <button class="button button-secondary" id="use-current-location" type="button">◎ Usar localização atual</button>
+              <p id="maps-status" class="maps-status" role="status" aria-live="polite"></p>
+              <a id="open-location-in-maps" class="maps-fallback-link" target="_blank" rel="noopener noreferrer" hidden>Abrir localização no Google Maps</a>
+              <label class="field">Endereço<input name="address" placeholder="Rua, número e complemento"></label>
+              <div class="address-grid">
+                <label class="field">Cidade<input name="city" placeholder="Sua cidade"></label>
+                <label class="field">Estado/Província<input name="state" placeholder="Seu estado"></label>
+                <label class="field">CEP/Código Postal<input name="postalCode" placeholder="00000-000"></label>
+              </div>
+            </div>
+            <label class="field extra-card" data-extra-field="social">Redes sociais<input name="social" placeholder="LinkedIn, portfólio ou site"></label>
+            <label class="field extra-card" data-extra-field="nationality">Nacionalidade<input name="nationality" placeholder="Ex.: Brasileira"></label>
+            <label class="field extra-card" data-extra-field="gender">Gênero<input name="gender" placeholder="Opcional"></label>
+            <label class="field extra-card" data-extra-field="landline">Telefone residencial<input name="landline" type="tel" placeholder="(00) 0000-0000"></label>
+          </div>
+        </div>
+      </section>
+
+      <section class="wizard-step" data-step="1" hidden>
+        <div class="step-heading"><div><h1>Experiência</h1><p>Adicione sua experiência profissional e conquistas.</p></div></div>
+        <div id="experience-list" class="wizard-entry-list"></div>
+        <button class="add-entry-button" type="button" data-add="experience">＋ Adicionar Experiência</button>
+        <div class="rich-label">
+          <label class="field">Atividades complementares<textarea name="complementaryActivities" rows="4" placeholder="Trabalhos voluntários, projetos ou outras atividades relevantes"></textarea></label>
+        </div>
+      </section>
+
+      <section class="wizard-step" data-step="2" hidden>
+        <div class="step-heading"><div><h1>Educação</h1><p>Adicione sua formação educacional e qualificações.</p></div></div>
+        <div id="education-list" class="wizard-entry-list"></div>
+        <button class="add-entry-button" type="button" data-add="education">＋ Adicionar formação</button>
+        <div class="course-section">
+          <h2>Qualificações e cursos complementares</h2>
+          <div id="course-list" class="wizard-entry-list"></div>
+          <button class="add-entry-button" type="button" data-add="course">＋ Adicionar curso ou certificado</button>
+        </div>
+      </section>
+
+      <section class="wizard-step" data-step="3" hidden>
+        <div class="step-heading"><div><h1>Habilidades</h1><p>Adicione habilidades técnicas e interpessoais.</p></div></div>
+        <div id="skill-list" class="wizard-entry-list skill-list"></div>
+        <button class="add-entry-button" type="button" data-add="skill">＋ Adicionar Habilidade</button>
+      </section>
+
+      <section class="wizard-step" data-step="4" hidden>
+        <div class="step-heading"><div><h1>Resumo Profissional</h1><p>Escreva um resumo convincente que destaque seus principais pontos fortes e objetivos de carreira.</p></div></div>
+        <div class="summary-choice">
+          <label><span>Objetivo</span><small>Uma frase direta dizendo a vaga que você quer.</small><input type="radio" name="summaryType" value="objective"></label>
+          <label class="recommended"><span>Resumo profissional <b>Recomendado para você</b></span><small>De 3 a 5 linhas sobre a sua experiência, habilidades e o que busca.</small><input type="radio" name="summaryType" value="professional" checked></label>
+        </div>
+        <div class="rich-label">
+          <label class="field">Resumo Profissional<textarea name="summary" rows="8" placeholder="Escreva um resumo sobre sua experiência e seus objetivos de carreira."></textarea></label>
+        </div>
+        <div class="tips-panel">
+          <strong>☼ Dicas para um ótimo resumo:</strong>
+          <ul><li>Mantenha-o conciso (2–5 frases)</li><li>Destaque suas habilidades e experiências mais relevantes</li><li>Mencione seus objetivos de carreira e o que você busca para o cargo</li><li>Use palavras de ação e seja específico sobre suas conquistas</li></ul>
+        </div>
+        <div class="template-picker final-template-picker">
+          <div><h2>Escolha o modelo do seu PDF</h2><p>Você pode trocar de modelo antes de baixar.</p></div>
+          <div class="template-options" role="group" aria-label="Modelos de currículo">
+            <button class="template-option selected" type="button" data-template="classic" aria-pressed="true"><span class="mini-page mini-classic" aria-hidden="true"><i></i><i></i><i></i><b></b><b></b></span><span>Clássico</span></button>
+            <button class="template-option" type="button" data-template="modern" aria-pressed="false"><span class="mini-page mini-modern" aria-hidden="true"><i></i><i></i><i></i><b></b><b></b></span><span>Moderno</span></button>
+            <button class="template-option" type="button" data-template="minimal" aria-pressed="false"><span class="mini-page mini-minimal" aria-hidden="true"><i></i><i></i><i></i><b></b><b></b></span><span>Minimalista</span></button>
+            <button class="template-option" type="button" data-template="two-column" aria-pressed="false"><span class="mini-page mini-two-column" aria-hidden="true"><i></i><i></i><i></i><b></b><b></b></span><span>Duas colunas</span></button>
+            <button class="template-option" type="button" data-template="dark-sidebar" aria-pressed="false"><span class="mini-page mini-dark-sidebar" aria-hidden="true"><i></i><i></i><i></i><b></b><b></b></span><span>Barra escura</span></button>
+            <button class="template-option" type="button" data-template="color-sidebar" aria-pressed="false"><span class="mini-page mini-color-sidebar" aria-hidden="true"><i></i><i></i><i></i><b></b><b></b></span><span>Barra verde</span></button>
+            <button class="template-option" type="button" data-template="color-header" aria-pressed="false"><span class="mini-page mini-color-header" aria-hidden="true"><i></i><i></i><i></i><b></b><b></b></span><span>Faixa colorida</span></button>
+            <button class="template-option" type="button" data-template="photo-header" aria-pressed="false"><span class="mini-page mini-photo-header" aria-hidden="true"><i></i><i></i><i></i><b></b><b></b></span><span>Com foto</span></button>
+            <button class="template-option" type="button" data-template="timeline" aria-pressed="false"><span class="mini-page mini-timeline" aria-hidden="true"><i></i><i></i><i></i><b></b><b></b></span><span>Linha do tempo</span></button>
+          </div>
+        </div>
+      </section>
+
+      <footer class="wizard-footer">
+        <span class="privacy-note">🔒 Seus dados ficam salvos apenas neste dispositivo.</span>
+        <div><button class="button button-secondary" id="previous-step" type="button" hidden>‹ Voltar</button><button class="button button-primary" id="next-step" type="button">Próximo ›</button><button class="button button-primary" id="finish-step" type="button" hidden>Baixar em PDF ›</button></div>
+      </footer>
+      </form>
+    </div>
+    <aside class="live-preview-column" aria-label="Pré-visualização do currículo">
+      <div class="live-preview-toolbar">
+        <span><i></i> PRÉ-VISUALIZAÇÃO AO VIVO</span>
+        <span>A4 · <span id="preview-template-label">Clássico</span></span>
+      </div>
+      <article id="resume-preview" class="live-resume template-classic" aria-label="Currículo atualizado em tempo real" aria-live="polite"></article>
+      <p class="live-preview-note">As alterações aparecem aqui enquanto você preenche.</p>
+    </aside>
+  </main>
+  <dialog id="resume-library-dialog" class="library-dialog" aria-labelledby="resume-library-title">
+    <div class="library-dialog-header">
+      <div>
+        <p class="library-kicker">BIBLIOTECA DESTE DISPOSITIVO</p>
+        <h2 id="resume-library-title">Meus currículos</h2>
+        <p id="resume-library-summary" role="status" aria-live="polite"></p>
+      </div>
+      <button class="dialog-close" id="close-resume-library" type="button" aria-label="Fechar meus currículos">×</button>
+    </div>
+    <p class="library-error" id="resume-library-error" role="alert" hidden></p>
+    <div class="library-tabs" role="tablist" aria-label="Biblioteca de currículos">
+      <button class="library-tab active" id="library-active-tab" type="button" role="tab" aria-selected="true" data-library-view="active">Meus currículos <span id="library-active-count">0</span></button>
+      <button class="library-tab" id="library-trash-tab" type="button" role="tab" aria-selected="false" data-library-view="trash">Lixeira <span id="library-trash-count">0</span></button>
+    </div>
+    <div class="resume-library-list" id="resume-library-list"></div>
+    <button class="button button-primary library-new-button" id="new-resume-button" type="button">＋ Criar novo currículo</button>
+    <p class="library-privacy-note">Os currículos ficam salvos somente neste navegador e dispositivo. Você pode voltar aqui para abrir e editar.</p>
+  </dialog>
+  <dialog id="ai-dialog" class="library-dialog ai-dialog" aria-labelledby="ai-dialog-title">
+    <div class="library-dialog-header">
+      <div>
+        <p class="library-kicker">IA DO GOOGLE GEMINI</p>
+        <h2 id="ai-dialog-title">Conversar com a IA</h2>
+      </div>
+      <button class="dialog-close" id="minimize-ai-dialog" type="button" aria-label="Minimizar conversa com a IA">−</button>
+    </div>
+    <p class="ai-hint">Converse com a IA ou anexe um currículo em PDF, Word (.docx), texto ou imagem para ela extrair as informações. O arquivo será enviado ao Google Gemini para análise.</p>
+    <div id="ai-connect-panel">
+      <p class="ai-status" id="ai-status">A IA do Gemini precisa de uma chave gratuita da sua conta Google.</p>
+      <button class="button button-primary" id="ai-open-google-ai" type="button">🔐 Abrir Google AI Studio e conectar</button>
+      <div class="ai-connect-help">
+        <small>1) Abra o AI Studio com sua conta Google · 2) Clique em "Get API key" · 3) Crie/copie a chave e cole abaixo (fica salva somente neste dispositivo).</small>
+      </div>
+      <label class="field ai-key-field">Chave do Gemini<input id="ai-api-key" type="password" placeholder="AIza..." autocomplete="off"></label>
+      <button class="button button-secondary" id="ai-save-key" type="button">Salvar e conectar</button>
+    </div>
+    <div id="ai-fill-panel" hidden>
+      <div class="ai-chat-controls">
+        <button class="button button-secondary" id="ai-pause-button" type="button">Ⅱ Pausar IA</button>
+        <p id="ai-pause-status" role="status" aria-live="polite" hidden></p>
+      </div>
+      <div class="ai-file-row">
+        <label class="button button-secondary ai-file-button" for="ai-file-input">📎 Anexar currículo</label>
+        <input id="ai-file-input" type="file" accept=".pdf,.docx,.txt,.png,.jpg,.jpeg,.webp,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain,image/png,image/jpeg,image/webp" hidden>
+        <span id="ai-file-name" role="status">PDF, DOCX, TXT ou imagem (até 10 MB)</span>
+        <button class="ai-remove-file" id="ai-remove-file" type="button" hidden>Remover arquivo</button>
+      </div>
+      <div id="ai-chat-log" class="ai-chat-log" aria-live="polite"></div>
+      <p class="ai-error" id="ai-error" role="alert" hidden></p>
+      <div class="ai-chat-input-row">
+        <textarea id="ai-text-input" rows="2" placeholder="Escreva sua mensagem... (Ex.: Meu nome é João, tenho 29 anos e trabalho como auxiliar de produção desde 2019)"></textarea>
+        <button class="button button-primary" id="ai-apply-button" type="button">Enviar ›</button>
+      </div>
+    </div>
+  </dialog>
+  <button class="ai-launcher" id="restore-ai-dialog" type="button" aria-live="polite" hidden>✦ Abrir conversa com IA</button>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="app.js"></script>
+  <dialog id="auth-dialog" class="library-dialog" aria-labelledby="auth-dialog-title">
+    <div class="library-dialog-header">
+      <div>
+        <p class="library-kicker">ENTRAR</p>
+        <h2 id="auth-dialog-title">Acesse sua biblioteca de currículos</h2>
+      </div>
+      <button class="dialog-close" id="close-auth-dialog" type="button" aria-label="Fechar">×</button>
+    </div>
+    <p style="margin:12px 0;color:#788094;font-size:12px">Use o mesmo e-mail no PC e no celular para seus currículos ficarem sincronizados em ambos.</p>
+    <label class="field">E-mail<input id="auth-email" type="email" placeholder="seu@email.com"></label>
+    <label class="field">Senha<input id="auth-password" type="password" placeholder="••••••••"></label>
+    <p id="auth-error" style="margin:8px 0;color:#b44545;font-size:11px;hidden"></p>
+    <div style="display:flex;gap:8px;margin-top:14px">
+      <button class="button button-primary" id="auth-login-button" type="button">Entrar</button>
+      <button class="button button-secondary" id="auth-register-button" type="button">Criar conta</button>
+    </div>
+    <p style="margin-top:10px;font-size:11px;color:#788094">Os dados ficam salvos no Firebase e são acessíveis em qualquer dispositivo.</p>
+  </dialog>
+</body>
+</html>

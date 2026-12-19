@@ -1,0 +1,11 @@
+{
+  "name": "curriculo",
+  "version": "1.0.0",
+  "description": "Gerador de currículo com live-reload",
+  "scripts": {
+    "start": "live-server --host=0.0.0.0 --port=8080 --no-browser"
+  },
+  "devDependencies": {
+    "live-server": "^1.2.2"
+  }
+}
